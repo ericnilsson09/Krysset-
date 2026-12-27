@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krysset – dagens hockeyquiz</title>
+<meta name="description" content="Krysset är ett dagligt hockeyquiz på svenska med frågor om NHL och SHL.">
+<style>
+:root{box-sizing:border-box;--is:#eef6fb;--ink:#0c2742;--rod:#c8202f;--bla:#1b5fc1;--kort:#fff;color-scheme:light dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--is:#081a2c;--ink:#e8f4ff;--rod:#ff5c68;--bla:#6aa8ff;--kort:#112a44}}
+:root[data-theme=dark]{--is:#081a2c;--ink:#e8f4ff;--rod:#ff5c68;--bla:#6aa8ff;--kort:#112a44}
+*{box-sizing:inherit}body{margin:0;background:var(--is);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:20px}
+h1{font:italic 900 4rem/1 "Arial Narrow",Impact,sans-serif;margin:12px 0;text-align:center}
+h2{font-size:1.4rem;line-height:1.25}
+.linje{height:8px;background:var(--rod);margin:12px -20px;border-block:0}
+button,input{font:inherit;width:100%;padding:14px;margin-top:10px;border-radius:40px;border:2px solid var(--bla)}
+button{background:var(--bla);color:var(--is);font-weight:700;cursor:pointer}
+button.alt{background:none;color:var(--bla)}
+input{background:var(--kort);color:var(--ink)}
+.rad{display:flex;justify-content:space-between;font-weight:700}
+#res{text-align:center;font-size:1.3rem;font-weight:800;min-height:2em;margin-top:14px}
+li{margin-bottom:6px}
+.pil{position:fixed;z-index:10;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);width:auto;min-width:46px;height:46px;margin:0;padding:0 12px}
+#m{padding-top:62px}
+svg.vag{width:60%;margin:auto;border:0;border-radius:0;background:none}
+.rinkknapp{padding:0;border:0;background:none;margin:0}
+.rinkknapp svg{border:0;border-radius:0;background:none}
+.rinkknapp:hover{scale:1.04}
+.loggor{display:flex;justify-content:center;gap:20px}
+.loggor .logga{width:130px;padding:8px;background:none;border:4px solid transparent;border-radius:24px;opacity:.5}
+.loggor .logga[aria-pressed=true]{border-color:var(--bla);opacity:1}
+.logga svg{border:0;border-radius:0;background:none}
+.sida{display:flex;justify-content:space-around;align-items:flex-end;max-width:460px;margin:auto;padding:10px;pointer-events:none}
+.sida svg{width:28%;border:0;border-radius:0;background:none;overflow:visible}
+@media(min-width:860px){.sida{position:fixed;top:0;bottom:0;flex-direction:column;justify-content:space-evenly;width:calc(50% - 240px);max-width:none}.v{left:0}.hg{right:0}.sida svg{width:min(190px,80%)}}
+@media(prefers-reduced-motion:no-preference){.sida svg{animation:aka 1.6s ease-in-out infinite alternate}.sida svg:nth-child(2){animation-delay:-.8s}.hg{scale:-1 1}}
+@keyframes aka{from{translate:-10px 0;rotate:-3deg}to{translate:10px -8px;rotate:3deg}}
+@media(prefers-reduced-motion:no-preference){
+#sp{animation:glid .7s ease-in-out infinite alternate}#mv{animation:vakt 1.2s ease-in-out infinite alternate}
+svg path[stroke-dasharray]{animation:publik .8s steps(2) infinite}
+.rop{animation:rop .5s cubic-bezier(.2,2,.4,1) both;transform-origin:180px 90px}
+h1,h2{animation:in .4s ease-out}button{transition:scale .15s}button:active{scale:.95}}
+@keyframes glid{to{translate:4px -3px}}@keyframes vakt{from{translate:0 -3px}to{translate:0 4px}}
+@keyframes publik{to{stroke-dashoffset:14}}@keyframes rop{from{scale:0;rotate:-15deg}}@keyframes in{from{opacity:0;translate:0 14px}}
+svg{display:block;width:100%;border-radius:36px;background:#fff;border:4px solid var(--bla)}
+#sp,#mv,#pk{transition:transform .9s ease-in-out}
+</style></head><body><main id="m"></main>
+<script>
+// [fråga, vanliga, mindre vanliga, sällsynta]
+const F=[
+["Nämn en svensk som vunnit Stanley Cup","Peter Forsberg,Nicklas Lidström,Victor Hedman,Henrik Zetterberg","Tomas Holmström,Niklas Kronwall,Nicklas Bäckström,Gabriel Landeskog,Patric Hörnqvist,William Karlsson,Gustav Forsling,Carl Hagelin","Mikael Samuelsson,Ulf Samuelsson,Kjell Samuelsson,Tomas Sandström,Johan Franzén,Jonathan Ericsson,Andreas Lilja,Niklas Hjalmarsson,Marcus Krüger,Johnny Oduya,André Burakovsky,Christian Djoos,Stefan Persson,Anders Kallur,Tomas Jonsson,Oliver Ekman-Larsson,Alexander Steen,Carl Gunnarsson,Oskar Sundqvist,Joakim Nordström,Fredrik Olausson"],
+["Nämn en klubb som vunnit SM-guld","Färjestad,Djurgården,Frölunda,Skellefteå","Brynäs,HV71,Växjö,Luleå,Modo,Leksand","AIK,Södertälje,Malmö,Hammarby,IK Göta,Gävle GIK"],
+["Nämn ett kanadensiskt NHL-lag","Toronto Maple Leafs,Montreal Canadiens,Edmonton Oilers","Vancouver Canucks,Calgary Flames","Ottawa Senators,Winnipeg Jets"],
+["Nämn en svensk målvakt som spelat i NHL","Henrik Lundqvist,Jacob Markström,Linus Ullmark","Filip Gustavsson,Robin Lehner,Tommy Salo,Jesper Wallstedt","Pelle Lindbergh,Johan Hedberg,Anders Nilsson,Jhonas Enroth,Jonas Gustavsson,Eddie Läck,Samuel Ersson"],
+["Nämn ett land som vunnit VM-guld","Sverige,Kanada,Finland","Tjeckien,Ryssland,USA,Sovjet","Slovakien,Tjeckoslovakien,Storbritannien"],
+["Nämn en spelare med över 1500 poäng i NHL","Wayne Gretzky,Sidney Crosby,Alexander Ovechkin,Jaromir Jagr","Mario Lemieux,Gordie Howe,Mark Messier,Steve Yzerman,Joe Sakic","Ron Francis,Marcel Dionne,Ray Bourque,Paul Coffey,Phil Esposito,Mark Recchi,Joe Thornton"],
+["Nämn ett lag som vunnit Stanley Cup 2010–2024","Chicago,Pittsburgh,Tampa Bay,Florida","Colorado,Vegas,Washington,Boston","Los Angeles,St Louis"],
+["Nämn en spelare i Tre Kronors OS-guldlag 2006","Peter Forsberg,Mats Sundin,Henrik Lundqvist,Nicklas Lidström","Daniel Alfredsson,Henrik Zetterberg,Henrik Sedin,Daniel Sedin","Fredrik Modin,Niklas Kronwall,Tomas Holmström,Per-Johan Axelsson,Christian Bäckman,Mattias Öhlund,Daniel Tjärnqvist,Niclas Hävelid,Mika Hannula,Jörgen Jönsson,Samuel Påhlsson,Mikael Samuelsson,Mikael Tellqvist,Stefan Liv"],
+["Nämn en finländsk NHL-stjärna","Teemu Selänne,Mikko Rantanen,Aleksander Barkov,Patrik Laine","Jari Kurri,Sebastian Aho,Saku Koivu,Miro Heiskanen","Kimmo Timonen,Pekka Rinne,Mikko Koivu,Olli Jokinen,Teppo Numminen,Esa Tikkanen,Roope Hintz"],
+["Nämn en svensk som varit lagkapten i NHL","Mats Sundin,Nicklas Lidström,Gabriel Landeskog","Daniel Alfredsson,Henrik Sedin,Victor Hedman","Markus Näslund,Oliver Ekman-Larsson,Henrik Zetterberg,Mikael Backlund"],
+["Nämn ett lag i NHL:s Original Six","Toronto,Montreal","Detroit,Boston,Chicago","New York Rangers"],
+["Nämn en vinnare av NHL:s poängliga sedan 1990","Connor McDavid,Wayne Gretzky,Sidney Crosby","Mario Lemieux,Jaromir Jagr,Nikita Kucherov,Alexander Ovechkin,Evgeni Malkin,Patrick Kane,Leon Draisaitl","Peter Forsberg,Henrik Sedin,Daniel Sedin,Jarome Iginla,Joe Thornton,Martin St Louis,Jamie Benn"],
+["Nämn en utvisningsförseelse","Hakning,Slashing,Fasthållning,Tripping,Fällning","Interference,Boarding,Crosschecking,Hög klubba,High sticking","Roughing,Charging"],
+["Nämn en svensk back som spelat i NHL","Nicklas Lidström,Victor Hedman,Erik Karlsson,Rasmus Dahlin","Börje Salming,Niklas Kronwall,Oliver Ekman-Larsson,Gustav Forsling,Mattias Ekholm,Jonas Brodin","John Klingberg,Mattias Öhlund,Anton Strålman,Henrik Tallinder,Adam Larsson,Hampus Lindholm"]];
+const NHL=F.filter((x,i)=>![1,4,7,12].includes(i));
+const SHL=[F[1],
+["Nämn en klubb som spelat i SHL/Elitserien","Frölunda,Färjestad,Djurgården,Skellefteå,Luleå","Brynäs,HV71,Växjö,Leksand,Modo,Linköping,Rögle,Örebro,Malmö,Timrå","AIK,Södertälje,Mora,Oskarshamn,Björklöven,Västerås"],
+["Nämn en svensk mästare 2010–2025","Skellefteå,Växjö","Frölunda,Färjestad,Luleå","HV71,Brynäs"],
+["Nämn en arena där SHL spelats","Scandinavium,Hovet,Avicii Arena","Coop Norrbotten Arena,Löfbergs Arena,Saab Arena,Husqvarna Garden,Behrn Arena","Tegera Arena,Vida Arena,Catena Arena,Skellefteå Kraft Arena,Monitor ERP Arena,NHK Arena"],
+["Nämn en norrländsk klubb som spelat i SHL","Skellefteå,Luleå","Modo,Timrå","Björklöven"],
+["Nämn en småländsk klubb som spelat i SHL","HV71","Växjö","Oskarshamn"],
+["Nämn en klubb från Värmland eller Dalarna som spelat i SHL","Färjestad","Leksand","Mora"],
+["Nämn en känd spelare fostrad i Modo","Peter Forsberg,Victor Hedman","Markus Näslund,Henrik Sedin,Daniel Sedin","Samuel Påhlsson,Tobias Enström"]];
+let liga="p";
+const N=s=>s.normalize("NFD").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
+// hela lagnamn godkänns: översätts till namnet i svarslistan
+const LAG={};"Chicago:Chicago Blackhawks,Blackhawks;Pittsburgh:Pittsburgh Penguins,Penguins;Tampa Bay:Tampa Bay Lightning,Lightning,Tampa;Florida:Florida Panthers,Panthers;Colorado:Colorado Avalanche,Avalanche;Vegas:Vegas Golden Knights,Golden Knights;Washington:Washington Capitals,Capitals;Boston:Boston Bruins,Bruins;Los Angeles:Los Angeles Kings,Kings,LA Kings,LA;St Louis:St Louis Blues,Blues;Detroit:Detroit Red Wings,Red Wings;Toronto:Toronto Maple Leafs,Maple Leafs,Leafs;Montreal:Montreal Canadiens,Canadiens".split(";").forEach(r=>{const[k,v]=r.split(":");v.split(",").forEach(n=>LAG[N(n)]=N(k))});
+const K=s=>{const x=N(s);return LAG[x]||LAG[Object.keys(LAG).find(k=>nara(x,k))]||x};
+// vilka delar av ett svar som godkänns: förnamn bara för lag och arenor, aldrig allmänna ord
+const ORD=(f,n)=>{const d=n.split(" "),lag=/NHL-lag|Original Six|arena|klubb/.test(f[0]);return(lag?[d[d.length-1],d[0]]:[d[d.length-1]]).filter(w=>!["arena","garden","new","st","los","bay","ik"].includes(N(w)))};
+function nara(a,b){if(a==b)return 1;if(a.length<5||Math.abs(a.length-b.length)>1)return 0;let i=0;while(a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i+1)==b.slice(i)||a.slice(i)==b.slice(i+1)}
+function hitta(f,s){const x=K(s);for(const hel of[1,0])for(let t=1;t<4;t++)for(const n of f[t].split(",")){const d=n.split(" ");const k=hel?[n]:ORD(f,n);if(k.some(v=>nara(x,N(v))))return[t,n]}}
+let q,i,p,tid,kvar,logg,daglig;
+const M=document.getElementById("m"),$=id=>document.getElementById(id);
+// Rinkscenen: utespelare till vänster, målvakt och mål till höger
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,P=(d,c)=>`<path d="${d}" fill="${c}" stroke="#0c2742" stroke-width="1.5" stroke-linejoin="round"/>`;
+// utespelare, framåtlutad i skridskoskär
+const spelare=()=>L("M44 117L32 134 18 146","#c8202f",10)+L("M52 119L66 132 62 148","#c8202f",10)+P("M10 143l14-1 3 9-17 1z","#151515")+P("M55 146h14l8 8H55z","#151515")+L("M7 155h23M54 157h27","#8b99a6",2)+P("M31 105l24-4 6 20-13 4-6-8-9 9-11-6z","#14213d")+P("M34 108C33 88 45 75 63 76l8 12-13 24z","url(#troja)")+L("M37 101l22 5","#fff",5)+L("M52 87L53 106 72 116","#a9141f",10)+L("M63 87L75 101 76 112","#c8202f",10)+`<circle cx="70" cy="68" r="10" fill="#e8b68f"/>`+P("M58 69q0-15 15-15t10 14l-12-4-5 10z","#14213d")+L("M72 66l11 3-2 6","#8fd0e8",3)+L("M70 105L96 151","#7a4f26",4)+L("M95 152h13","#151515",5)+`<circle cx="73" cy="114" r="6" fill="#14213d"/><circle cx="79" cy="121" r="6" fill="#14213d"/>`;
+const malvakt=()=>P("M269 90q13-12 28 0l-3 35h-23z","#f2b705")+L("M271 103h24","#14213d",6)+`<circle cx="282" cy="76" r="11" fill="#fff" stroke="#0c2742" stroke-width="2"/>`+L("M274 76h15M276 82h11M282 70v15","#667",1.5)+P("M262 122l17-3 1 33-18 3z","#fff")+P("M284 119l17 3 1 33-18-3z","#fff")+L("M265 133l13-1M286 132l13 1M266 143l12-1M286 142l13 1","#c8202f",3)+L("M270 95L258 108M295 95l12 13","#f2b705",10)+`<circle cx="255" cy="109" r="11" fill="#8b5a2b" stroke="#0c2742" stroke-width="2"/>`+P("M303 101l13 2-3 22-13-2z","#14213d")+L("M307 120l-25 33h-19","#7a4f26",4);
+const rink=()=>`<svg viewBox="0 0 360 180" role="img" aria-label="Spelare mot målvakt"><defs><linearGradient id="is" x2="0" y2="1"><stop stop-color="#cfe3f1"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="troja" x2="1" y2="1"><stop stop-color="#ef4450"/><stop offset="1" stop-color="#96101b"/></linearGradient><pattern id="nat" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0l7 7M7 0L0 7" stroke="#8796a5" stroke-width=".8"/></pattern></defs><rect width="360" height="180" fill="url(#is)"/><rect width="360" height="42" fill="#24384f"/>${L("M8 14h344","#8fa3b8",9).replace('fill="none"','fill="none" stroke-dasharray="1 13"')}<path d="M0 42h360v12H0z" fill="#fff"/><path d="M0 55h360" stroke="#f2b705" stroke-width="4"/><path d="M130 56v124" stroke="#1b5fc1" stroke-width="6"/><path d="M298 56v124" stroke="#c8202f" stroke-width="2"/><path d="M298 62h38l12 14v68l-12 10h-38z" fill="url(#nat)"/><path d="M298 155V62h38l12 14" fill="none" stroke="#c8202f" stroke-width="5"/><ellipse cx="282" cy="156" rx="38" ry="6" opacity=".12"/><g id="mv">${malvakt()}</g><g id="sp"><ellipse cx="48" cy="157" rx="46" ry="5" opacity=".12"/>${spelare()}<ellipse id="pk" cx="102" cy="149" rx="7" ry="3.5" fill="#111"/></g></svg>`;
+// närmaste svar när stavningen är nästan rätt
+function avst(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(a[i-1]!=b[j-1]));r=n}return r[b.length]}
+function forslag(f,s){const x=K(s);let bast,min=.41;if(x.length<3)return;for(let t=1;t<4;t++)for(const n of f[t].split(",")){const d=n.split(" ");for(const v of[n,...ORD(f,n)]){const y=N(v),q=avst(x,y)/Math.max(x.length,y.length);if(q<min){min=q;bast=[t,n]}}}return bast}
+function skott(niva){const s=$("sp"),m=$("mv"),k=$("pk");scrollTo(0,0);s.style.transform="translateX(110px)";
+setTimeout(()=>{k.style.transitionDuration=m.style.transitionDuration=".35s";
+k.style.transform=["translate(72px,-30px)","translate(118px,-8px)","translate(120px,-48px)","translate(123px,-80px)"][niva];
+m.style.transform=niva?"translateY(18px)":"translateY(-6px)"},900);
+setTimeout(()=>fira(s.ownerSVGElement,niva),1250)}
+// MÅL-skylt, mållampa, konfetti och skak
+function fira(v,niva){if(!v.isConnected)return;
+v.insertAdjacentHTML("beforeend",`<text class="rop" x="180" y="105" text-anchor="middle" font-size="${niva==3?38:46}" font-weight="900" font-style="italic" fill="${niva?"#c8202f":"#0c2742"}" stroke="#fff" stroke-width="7" paint-order="stroke">${["RÄDDNING!","MÅL!","SNYGGT MÅL!","I KRYSSET!"][niva]}</text>`);
+if(!niva||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const ny=(cx,cy,r,f)=>{const c=document.createElementNS(v.namespaceURI,"circle");Object.entries({cx,cy,r,fill:f}).forEach(a=>c.setAttribute(...a));v.append(c);return c};
+ny(335,48,9,"#ff1f2d").animate({opacity:[1,.1,1]},{duration:300,iterations:8});
+for(let n=0;n<niva*18;n++){const x=Math.random()*240-200,y=Math.random()*160-60;ny(320,80,3,["#c8202f","#1b5fc1","#f2b705"][n%3]).animate([{translate:"0 0",opacity:1},{translate:`${x}px ${y}px`,opacity:0}],{duration:900+Math.random()*500,easing:"ease-out",fill:"forwards"})}
+v.animate({translate:["0","-6px","6px","-3px","0"]},{duration:350})}
+// slumpat spelarnamn, sparas i webbläsaren
+const NAMN=(()=>{const v=a=>a[Math.floor(Math.random()*a.length)];let n;try{n=localStorage.getItem("krysset-namn")}catch(e){}if(!n){n=v(["Snabba","Stenhårda","Listiga","Iskalla","Orädda","Vassa","Kvicka","Mäktiga"])+" "+v(["Pucken","Backen","Målvakten","Forwarden","Klubban","Skridskon","Älgen","Björnen"])+" "+(10+Math.floor(Math.random()*90));try{localStorage.setItem("krysset-namn",n)}catch(e){}}return n})();
+// egna ligamärken: puck för NHL, sköld för SHL
+const logga=(id,l,namn)=>`<button id="${id}" class="logga" aria-pressed="${liga==l}" aria-label="${namn}"><svg viewBox="0 0 100 100">${l=="p"?'<circle cx="50" cy="50" r="46" fill="#111"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="3"/>':'<path d="M8 8h84v48Q88 84 50 97Q12 84 8 56z" fill="#c8202f" stroke="#f2b705" stroke-width="6"/>'}<text x="50" y="62" text-anchor="middle" font-size="32" font-weight="900" font-style="italic" fill="#fff">${namn}</text></svg></button>`;
+const spar=()=>{try{return localStorage.getItem("krysset"+liga)}catch(e){}};
+function hem(){clearInterval(tid);const s=spar(),idag=new Date().toDateString();
+M.innerHTML=`<h1>KRYSSET</h1><div class="linje"></div><p>Du spelar som <b>${NAMN}</b></p><div class="loggor">${logga("ln","p","NHL")}${logga("ls","shl","SHL")}</div><h2>Dagens 7 ${liga=="p"?"NHL":"SHL"}-frågor</h2><p>25 sekunder per fråga. Ju ovanligare svar, desto fler poäng.</p><button id="d" ${spelat()?"disabled":""}>${spelat()?"Spelat idag – nya frågor imorgon":"Spela dagens"}</button><p>${spelat()?"Dagens resultat: "+spelat().split("|")[1]+" p":""}</p>`;
+$("ln").onclick=()=>{liga="p";hem()};$("ls").onclick=()=>{liga="shl";hem()};$("d").onclick=start}
+function start(){if(spelat())return hem();
+const dag=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),alla=liga=="shl"?SHL:NHL;
+q=[...Array(7).keys()].map(k=>alla[(dag*7+k)%alla.length]);
+klara[liga]=new Date().toDateString()+"|0";try{localStorage.setItem("krysset"+liga,klara[liga])}catch(e){}
+i=p=0;logg=[];fraga()}
+const klara={},spelat=()=>{const s=klara[liga]||spar();return s&&s.startsWith(new Date().toDateString())?s:null}
+function fraga(){kvar=25;const slut=Date.now()+25000;
+M.innerHTML=`<div class="rad"><span>Fråga ${i+1} av 7</span><span>${p} p</span><span id="t">25</span></div><div class="linje"></div>${rink()}<h2>${q[i][0]}</h2><input id="s" placeholder="Ditt svar" autocomplete="off"><button id="k">Skjut</button><button class="alt" id="h">Hoppa över</button><div id="res" role="status"></div>`;
+$("s").focus();
+const skjut=()=>{const h=hitta(q[i],$("s").value);if(h)return klar(h);const r=$("res"),g=forslag(q[i],$("s").value);r.textContent=g?"":"Utanför! Försök igen.";if(g){const b=document.createElement("button");b.className="alt";b.textContent=`Menade du ${g[1]}?`;b.onclick=()=>klar(g);r.append(b)}};
+$("k").onclick=skjut;$("s").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();e.stopPropagation();skjut()}};$("h").onclick=()=>klar();
+tid=setInterval(()=>{kvar=Math.ceil((slut-Date.now())/1000);$("t").textContent=Math.max(kvar,0);if(kvar<=0)klar()},200)}
+function klar(h){clearInterval(tid);const v=h?[0,10,30,60][h[0]]:0;p+=v;
+const t=h?["","Enkelt mål","Snyggt skott","RAKT I KRYSSET!"][h[0]]+` +${v}`:"Inget mål";
+logg.push(`${q[i][0]}: ${h?h[1]:"–"} (${v} p)`);
+const res=$("res");res.textContent="";skott(h?h[0]:0);setTimeout(()=>res.textContent=t+(h?" – "+h[1]:""),1300);$("s").disabled=true;$("h").remove();
+const k=$("k");k.textContent=i<6?"Nästa fråga":"Se resultat";k.onclick=()=>++i<7?fraga():slutet();k.focus()}
+function slutet(){klara[liga]=new Date().toDateString()+"|"+p;try{localStorage.setItem("krysset"+liga,klara[liga])}catch(e){}
+M.innerHTML=`<h1>${p} p</h1><div class="linje"></div><ol>${logg.map(x=>"<li>"+x+"</li>").join("")}</ol><button class="alt" id="b">Till start</button>`;$("b").onclick=hem}
+// dekorativa spelare vid sidorna
+const figur=f=>`<svg viewBox="0 50 125 112" aria-hidden="true">${spelare().replace("url(#troja)",f).replaceAll("#c8202f",f).replaceAll("#a9141f",f)}<ellipse cx="102" cy="150" rx="7" ry="3.5" fill="#111"/></svg>`;
+document.body.insertAdjacentHTML("beforeend",`<div class="sida v">${figur("#c8202f")}${figur("#1b5fc1")}</div><div class="sida hg">${figur("#e0a100")}${figur("#1f8a4c")}</div>`);
+// första sidan: info, en väg och en isrink att trycka på
+function forsta(){M.innerHTML=`<h1>KRYSSET</h1><div class="linje"></div><p>Ett hockeyquiz med NHL- och SHL-frågor. Du får 7 frågor och 25 sekunder på varje. Ju ovanligare svar, desto fler poäng. Varje liga kan spelas en gång om dagen.</p><p><b>Följ vägen och tryck på rinken!</b></p><svg class="vag" viewBox="0 0 200 150" aria-hidden="true"><path d="M100 0C20 40 180 90 100 150" fill="none" stroke="var(--bla)" stroke-width="22" stroke-linecap="round"/><path d="M100 0C20 40 180 90 100 150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 11"/></svg><button id="rk" class="rinkknapp" aria-label="Starta spelet"><svg viewBox="0 0 300 160"><rect x="4" y="4" width="292" height="152" rx="60" fill="#eaf6ff" stroke="#0c2742" stroke-width="6"/><path d="M150 7v146" stroke="#c8202f" stroke-width="5"/><path d="M100 7v146M200 7v146" stroke="#1b5fc1" stroke-width="5"/><path d="M38 18v124M262 18v124" stroke="#c8202f" stroke-width="2"/><circle cx="150" cy="80" r="38" fill="#fff" stroke="#1b5fc1" stroke-width="3"/><text x="150" y="89" text-anchor="middle" font-size="24" font-weight="900" fill="#0c2742">SPELA</text></svg></button>`;$("rk").onclick=()=>{scrollTo(0,0);hem()}}
+// pil till första sidan, visas bara på ligasidan
+const pil=document.createElement("button");pil.className="pil";pil.textContent="←";pil.setAttribute("aria-label","Till första sidan");
+pil.onclick=()=>{scrollTo(0,0);forsta()};
+new MutationObserver(()=>pil.hidden=!$("d")).observe(M,{childList:true});
+document.body.append(pil);
+forsta();
+</script></body></html>
