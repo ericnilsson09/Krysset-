@@ -107,10 +107,20 @@ v.animate({translate:["0","-6px","6px","-3px","0"]},{duration:350})}
 const NAMN=(()=>{const v=a=>a[Math.floor(Math.random()*a.length)];let n;try{n=localStorage.getItem("krysset-namn")}catch(e){}if(!n){n=v(["Snabba","Stenhårda","Listiga","Iskalla","Orädda","Vassa","Kvicka","Mäktiga"])+" "+v(["Pucken","Backen","Målvakten","Forwarden","Klubban","Skridskon","Älgen","Björnen"])+" "+(10+Math.floor(Math.random()*90));try{localStorage.setItem("krysset-namn",n)}catch(e){}}return n})();
 // egna ligamärken: puck för NHL, sköld för SHL
 const logga=(id,l,namn)=>`<button id="${id}" class="logga" aria-pressed="${liga==l}" aria-label="${namn}"><svg viewBox="0 0 100 100">${l=="p"?'<circle cx="50" cy="50" r="46" fill="#111"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="3"/>':'<path d="M8 8h84v48Q88 84 50 97Q12 84 8 56z" fill="#c8202f" stroke="#f2b705" stroke-width="6"/>'}<text x="50" y="62" text-anchor="middle" font-size="32" font-weight="900" font-style="italic" fill="#fff">${namn}</text></svg></button>`;
+// topplista i Supabase (publishable key får ligga öppet)
+const DB="https://oceielllrpzerxytvztb.supabase.co/rest/v1/scores",KEY="sb_publishable_v2MtBAgOF-qWcdBX1vTEtA_zBB-FAJN";
+let sparar=Promise.resolve(),sparfel=false;
+function sparaPoang(){sparfel=false;sparar=fetch(DB,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({liga,namn:NAMN,poang:p})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{sparfel=true})}
+async function topplista(){M.insertAdjacentHTML("beforeend",`<h2>Topplista ${liga=="p"?"NHL":"SHL"}</h2><p id="tm">Hämtar…</p><ol id="tl"></ol>`);const o=$("tl"),m=$("tm"),l=liga;
+try{await sparar;const r=await fetch(`${DB}?select=namn,poang&liga=eq.${l}&order=poang.desc&limit=500`,{headers:{apikey:KEY}});if(!r.ok)throw 0;
+const sett=new Set(),bast=(await r.json()).filter(x=>!sett.has(x.namn)&&sett.add(x.namn)).slice(0,20);
+m.textContent=sparfel?"Ditt senaste resultat kunde inte sparas.":bast.length?"":"Ingen har spelat ännu.";
+o.replaceChildren(...bast.map(x=>{const li=document.createElement("li");li.textContent=`${x.namn} – ${x.poang} p`;return li}))}
+catch(e){m.textContent="Topplistan kunde inte hämtas just nu."}}
 const spar=()=>{try{return localStorage.getItem("krysset"+liga)}catch(e){}};
 function hem(){clearInterval(tid);const s=spar(),idag=new Date().toDateString();
 M.innerHTML=`<h1>KRYSSET</h1><div class="linje"></div><p>Du spelar som <b>${NAMN}</b></p><div class="loggor">${logga("ln","p","NHL")}${logga("ls","shl","SHL")}</div><h2>Dagens 7 ${liga=="p"?"NHL":"SHL"}-frågor</h2><p>25 sekunder per fråga. Ju ovanligare svar, desto fler poäng.</p><button id="d" ${spelat()?"disabled":""}>${spelat()?"Spelat idag – nya frågor imorgon":"Spela dagens"}</button><p>${spelat()?"Dagens resultat: "+spelat().split("|")[1]+" p":""}</p>`;
-$("ln").onclick=()=>{liga="p";hem()};$("ls").onclick=()=>{liga="shl";hem()};$("d").onclick=start}
+$("ln").onclick=()=>{liga="p";hem()};$("ls").onclick=()=>{liga="shl";hem()};$("d").onclick=start;topplista()}
 function start(){if(spelat())return hem();
 const dag=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),alla=liga=="shl"?SHL:NHL;
 q=[...Array(7).keys()].map(k=>alla[(dag*7+k)%alla.length]);
@@ -128,7 +138,7 @@ const t=h?["","Enkelt mål","Snyggt skott","RAKT I KRYSSET!"][h[0]]+` +${v}`:"In
 logg.push(`${q[i][0]}: ${h?h[1]:"–"} (${v} p)`);
 const res=$("res");res.textContent="";skott(h?h[0]:0);setTimeout(()=>res.textContent=t+(h?" – "+h[1]:""),1300);$("s").disabled=true;$("h").remove();
 const k=$("k");k.textContent=i<6?"Nästa fråga":"Se resultat";k.onclick=()=>++i<7?fraga():slutet();k.focus()}
-function slutet(){klara[liga]=new Date().toDateString()+"|"+p;try{localStorage.setItem("krysset"+liga,klara[liga])}catch(e){}
+function slutet(){sparaPoang();klara[liga]=new Date().toDateString()+"|"+p;try{localStorage.setItem("krysset"+liga,klara[liga])}catch(e){}
 M.innerHTML=`<h1>${p} p</h1><div class="linje"></div><ol>${logg.map(x=>"<li>"+x+"</li>").join("")}</ol><button class="alt" id="b">Till start</button>`;$("b").onclick=hem}
 // dekorativa spelare vid sidorna
 const figur=f=>`<svg viewBox="0 50 125 112" aria-hidden="true">${spelare().replace("url(#troja)",f).replaceAll("#c8202f",f).replaceAll("#a9141f",f)}<ellipse cx="102" cy="150" rx="7" ry="3.5" fill="#111"/></svg>`;
