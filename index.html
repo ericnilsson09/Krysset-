@@ -61,8 +61,34 @@ const F=[
 ["Nämn en vinnare av NHL:s poängliga sedan 1990","Connor McDavid,Wayne Gretzky,Sidney Crosby","Mario Lemieux,Jaromir Jagr,Nikita Kucherov,Alexander Ovechkin,Evgeni Malkin,Patrick Kane,Leon Draisaitl","Peter Forsberg,Henrik Sedin,Daniel Sedin,Jarome Iginla,Joe Thornton,Martin St Louis,Jamie Benn"],
 ["Nämn en utvisningsförseelse","Hakning,Slashing,Fasthållning,Tripping,Fällning","Interference,Boarding,Crosschecking,Hög klubba,High sticking","Roughing,Charging,Elbowing,Armbågstackling,Kneeing,Knätackling,Spearing,Slagsmål,Fighting,Holding,Hooking"],
 ["Nämn en svensk back som spelat i NHL","Nicklas Lidström,Victor Hedman,Erik Karlsson,Rasmus Dahlin","Börje Salming,Niklas Kronwall,Oliver Ekman-Larsson,Gustav Forsling,Mattias Ekholm,Jonas Brodin","John Klingberg,Mattias Öhlund,Anton Strålman,Henrik Tallinder,Adam Larsson,Hampus Lindholm,Alexander Edler,Calle Johansson,Ulf Samuelsson,Kjell Samuelsson,Tommy Albelin,Marcus Ragnarsson,Mattias Norström,Kim Johnsson,Dick Tärnström,Niclas Wallin,Jonathan Ericsson,Niklas Hjalmarsson,Johnny Oduya,Rasmus Andersson,Rasmus Sandin,Philip Broberg,Simon Edvinsson"]];
+F.push(
+["Nämn ett NHL-lag från Kalifornien","Los Angeles","Anaheim Ducks","San Jose Sharks"],
+["Nämn en finländsk målvakt som spelat i NHL","Pekka Rinne,Juuse Saros,Tuukka Rask","Miikka Kiprusoff,Kari Lehtonen,Ukko-Pekka Luukkonen","Antti Niemi,Antti Raanta,Niklas Bäckström,Kevin Lankinen,Joonas Korpisalo"],
+["Nämn en tjeckisk NHL-spelare","David Pastrnak,Jaromir Jagr,Dominik Hasek","Tomas Hertl,Martin Necas,Patrik Elias","Ales Hemsky,Milan Hejduk,Radko Gudas,Petr Mrazek,Jakub Voracek,Tomas Plekanec"],
+["Nämn en spelare med över 600 mål i NHL","Wayne Gretzky,Alexander Ovechkin,Sidney Crosby,Jaromir Jagr","Gordie Howe,Brett Hull,Mario Lemieux,Teemu Selänne,Steve Yzerman,Mark Messier","Marcel Dionne,Phil Esposito,Mike Gartner,Luc Robitaille,Brendan Shanahan,Dave Andreychuk,Jarome Iginla,Joe Sakic,Bobby Hull"]);
+F.push(
+["Nämn en amerikansk NHL-spelare","Auston Matthews,Patrick Kane,Jack Eichel","Jack Hughes,Quinn Hughes,Matthew Tkachuk,Brady Tkachuk","Mike Modano,Brett Hull,Chris Chelios,Joe Pavelski,Phil Kessel"],
+["Nämn en schweizisk NHL-spelare","Roman Josi,Nico Hischier,Timo Meier","Nino Niederreiter,Kevin Fiala","Mark Streit,David Aebischer,Jonas Hiller,Martin Gerber"],
+["Nämn en tysk NHL-spelare","Leon Draisaitl","Tim Stützle,Moritz Seider,Philipp Grubauer","Marco Sturm,JJ Peterka,Olaf Kölzig,Thomas Greiss"],
+["Nämn en vinnare av Hart Trophy sedan 2000","Connor McDavid,Sidney Crosby,Alexander Ovechkin","Nathan MacKinnon,Auston Matthews,Nikita Kucherov,Evgeni Malkin","Chris Pronger,Joe Sakic,Jose Theodore,Peter Forsberg,Martin St Louis,Joe Thornton,Henrik Sedin,Corey Perry,Carey Price,Patrick Kane,Taylor Hall,Leon Draisaitl,Connor Hellebuyck"],
+["Nämn ett NHL-lag från Texas eller Florida","Florida","Tampa Bay","Dallas Stars"],
+["Nämn en rysk NHL-spelare","Alexander Ovechkin,Nikita Kucherov,Evgeni Malkin","Artemi Panarin,Kirill Kaprizov,Andrei Vasilevskiy","Pavel Datsyuk,Sergei Fedorov,Pavel Bure,Alexander Mogilny,Ilya Kovalchuk,Andrei Markov,Sergei Bobrovsky"],
+["Nämn en slovakisk NHL-spelare","Zdeno Chara,Marian Hossa,Juraj Slafkovsky","Marian Gaborik,Peter Stastny,Pavol Demitra","Tomas Tatar,Jaroslav Halak,Tomas Kopecky,Lubomir Visnovsky"]);
 const NHL=F.filter((x,i)=>![1,4,7,12].includes(i));
 const SHL=[F[1],
+["Nämn en klubb som vunnit SM-guld på 2000-talet","Skellefteå,Växjö,Färjestad,Frölunda","HV71,Djurgården,Brynäs","Modo,Luleå"],
+["Nämn en klubb som vunnit SM-guld på 1990-talet","Djurgården,Färjestad","Brynäs,Malmö","HV71,Luleå"],
+["Nämn en klubb med minst sju SM-guld","Djurgården,Färjestad","Brynäs","Södertälje,Hammarby"],
+["Nämn en klubb som spelat i SHL men aldrig vunnit SM-guld","Linköping,Timrå","Örebro,Oskarshamn","Mora,Karlskrona"],
+["Nämn en klubb från Göteborg eller Skåne","Frölunda","Malmö","Rögle"],
+["Nämn en känd spelare fostrad i Brynäs","Nicklas Bäckström","Jacob Markström,Elias Lindholm","Jakob Silfverberg,Calle Järnkrok,Anton Rödin"],
+["Nämn en klubb i SHL som börjar på S eller T","Skellefteå","Timrå","Södertälje"],
+["Nämn en klubb från Stockholmstrakten som spelat i SHL","Djurgården","AIK","Södertälje"],
+["Nämn en SHL-klubb som börjar på L","Luleå","Leksand","Linköping"],
+["Nämn en klubb från Götaland som spelat i SHL","Frölunda,HV71,Växjö","Rögle,Malmö,Linköping","Oskarshamn,Karlskrona"],
+["Nämn en svensk klubb som vunnit Champions Hockey League","Frölunda","Luleå","Rögle"],
+["Nämn en SHL-klubb som börjar på M eller R","Modo,Malmö","Rögle","Mora"],
+["Nämn en förbundskapten för Tre Kronor","Sam Hallam,Bengt-Åke Gustafsson","Rikard Grönborg,Pär Mårts,Johan Garpenlöv","Conny Evensson,Curt Lundmark,Tommy Sandlin,Kent Forsberg,Anders Parmström,Hardy Nilsson,Leif Boork"],
 ["Nämn en klubb som spelat i SHL/Elitserien","Frölunda,Färjestad,Djurgården,Skellefteå,Luleå","Brynäs,HV71,Växjö,Leksand,Modo,Linköping,Rögle,Örebro,Malmö,Timrå","AIK,Södertälje,Mora,Oskarshamn,Björklöven,Västerås,Karlskrona"],
 ["Nämn en svensk mästare 2010–2025","Skellefteå,Växjö","Frölunda,Färjestad,Luleå","HV71,Brynäs"],
 ["Nämn en arena där SHL spelats","Scandinavium,Hovet,Avicii Arena","Coop Norrbotten Arena,Löfbergs Arena,Saab Arena,Husqvarna Garden,Behrn Arena","Tegera Arena,Vida Arena,Catena Arena,Skellefteå Kraft Arena,Monitor ERP Arena,NHK Arena,Globen,Gavlerinken,Läkerol Arena,Kinnarps Arena,Rosenlundshallen,Fjällräven Center,Malmö Arena,Malmö Isstadion,Ejendals Arena,Cloetta Center,Stångebro,NKT Arena,Be-Ge Hockey Center,SCA Arena,NHC Arena,E.ON Arena,Sydkraft Arena,Timrå Isstadion,Hägglunds Arena,Frölundaborg"],
@@ -70,13 +96,31 @@ const SHL=[F[1],
 ["Nämn en småländsk klubb som spelat i SHL","HV71","Växjö","Oskarshamn"],
 ["Nämn en klubb från Värmland eller Dalarna som spelat i SHL","Färjestad","Leksand","Mora"],
 ["Nämn en känd spelare fostrad i Modo","Peter Forsberg,Victor Hedman","Markus Näslund,Henrik Sedin,Daniel Sedin","Samuel Påhlsson,Tobias Enström,Anders Hedberg,Thomas Gradin,Niklas Sundström,Mattias Weinhandl,Mattias Timander,Adrian Kempe"]];
+// lättare frågor ersätter de svåraste
+const byt=(lista,bort,nya)=>{const kvar=lista.filter(f=>!bort.some(b=>f[0].includes(b)));lista.length=0;lista.push(...kvar,...nya)};
+byt(NHL,["Hart Trophy","slovakisk","tysk","schweizisk","poängliga","1500 poäng","600 mål"],[
+["Nämn ett NHL-lag","Toronto Maple Leafs,Montreal Canadiens,Boston Bruins,Pittsburgh Penguins,Edmonton Oilers,Chicago,New York Rangers","Detroit,Colorado,Tampa Bay,Florida,Vegas,Washington,Los Angeles,Vancouver Canucks,Calgary Flames,Dallas Stars,Philadelphia Flyers,Carolina Hurricanes,New York Islanders","St Louis,Winnipeg Jets,Ottawa Senators,Buffalo Sabres,New Jersey Devils,Nashville Predators,Minnesota Wild,Anaheim Ducks,San Jose Sharks,Seattle Kraken,Columbus Blue Jackets,Utah Mammoth"],
+["Nämn en svensk som spelar eller har spelat i NHL","Peter Forsberg,Mats Sundin,Nicklas Lidström,Henrik Lundqvist,Victor Hedman,William Nylander,Elias Pettersson","Erik Karlsson,Rasmus Dahlin,Henrik Zetterberg,Henrik Sedin,Daniel Sedin,Gabriel Landeskog,Nicklas Bäckström,Mika Zibanejad,Lucas Raymond,Daniel Alfredsson","Börje Salming,Markus Näslund,Rickard Rakell,Jesper Bratt,Joel Eriksson Ek,Leo Carlsson,Gustav Forsling,Linus Ullmark,Jacob Markström,Filip Forsberg,Adrian Kempe,Elias Lindholm"],
+["Nämn en känd målvakt i NHL","Henrik Lundqvist,Andrei Vasilevskiy,Carey Price","Connor Hellebuyck,Igor Shesterkin,Jacob Markström,Linus Ullmark,Juuse Saros,Sergei Bobrovsky","Martin Brodeur,Patrick Roy,Dominik Hasek,Pekka Rinne,Tuukka Rask,Ilya Sorokin,Jake Oettinger,Marc-Andre Fleury,Filip Gustavsson"],
+["Nämn en NHL-spelare från Kanada","Sidney Crosby,Connor McDavid,Wayne Gretzky","Nathan MacKinnon,Connor Bedard,Cale Makar,Mario Lemieux,Macklin Celebrini","Mitch Marner,Patrice Bergeron,Steven Stamkos,Jonathan Toews,Martin Brodeur,Patrick Roy,Carey Price,Brad Marchand,Jarome Iginla,Joe Sakic,Steve Yzerman"],
+["Nämn ett NHL-lag med ett djur i namnet","Pittsburgh Penguins,Anaheim Ducks,San Jose Sharks","Florida,Boston","Utah Mammoth,Seattle Kraken"],
+["Nämn en position på isen","Målvakt,Back,Forward","Center,Anfallare,Ytterforward","Vänsterforward,Högerforward,Försvarare"],
+["Nämn ett NHL-lag från New York-området","New York Rangers","New York Islanders","New Jersey Devils"]]);
+byt(SHL,["förbundskapten","Champions","M eller R","minst sju","aldrig vunnit","arena","norrländsk","SHL/Elitserien"],[
+["Nämn en klubb i SHL i år","Frölunda,Färjestad,Djurgården,Skellefteå","Luleå,Brynäs,HV71,Växjö,Rögle,Malmö","Linköping,Timrå,Örebro,Björklöven"],
+["Nämn en färg som Färjestad eller Frölunda har på matchtröjan","Grön,Grönt","Vit,Vitt,Röd,Rött","Guld"],
+["Nämn en svensk hockeyarena","Scandinavium,Hovet,Avicii Arena,Globen","Löfbergs Arena,Saab Arena,Husqvarna Garden,Coop Norrbotten Arena,Behrn Arena,Skellefteå Kraft Arena","SCA Arena,Vida Arena,Catena Arena,Monitor ERP Arena,Hägglunds Arena,Tegera Arena,Malmö Arena,Frölundaborg"],
+["Nämn en klubb från norra Sverige","Skellefteå,Luleå","Modo,Timrå","Björklöven,Kiruna"],
+["Nämn en svensk spelare som vunnit VM-guld","Mats Sundin,Peter Forsberg,Henrik Lundqvist,Nicklas Lidström","Daniel Alfredsson,Henrik Sedin,Daniel Sedin,Victor Hedman,William Nylander,Gabriel Landeskog","Nicklas Bäckström,Mika Zibanejad,Håkan Loob,Niklas Kronwall,Jörgen Jönsson,Mika Hannula,Stefan Liv,Loui Eriksson,Mattias Ekholm"],
+["Nämn en sak en hockeyspelare har på sig","Hjälm,Skridskor,Handskar,Tröja","Byxor,Benskydd,Axelskydd,Armbågsskydd,Visir","Tandskydd,Halsskydd,Suspensoar,Damasker,Strumpor"],
+["Nämn en utvisning man kan få",F[12][1],F[12][2],F[12][3]]]);
 let liga="p";
 const N=s=>s.normalize("NFD").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
 // hela lagnamn godkänns: översätts till namnet i svarslistan
 const LAG={};"Frölunda:Frölunda HC;Färjestad:Färjestad BK;Djurgården:Djurgården IF;Skellefteå:Skellefteå AIK;Luleå:Luleå HF;Brynäs:Brynäs IF;Leksand:Leksands IF;Modo:Modo Hockey;Timrå:Timrå IK;Rögle:Rögle BK;Linköping:Linköping HC,LHC;Växjö:Växjö Lakers;Malmö:Malmö Redhawks;Örebro:Örebro Hockey;HV71:HV 71;Chicago:Chicago Blackhawks,Blackhawks;Pittsburgh:Pittsburgh Penguins,Penguins;Tampa Bay:Tampa Bay Lightning,Lightning,Tampa;Florida:Florida Panthers,Panthers;Colorado:Colorado Avalanche,Avalanche;Vegas:Vegas Golden Knights,Golden Knights;Washington:Washington Capitals,Capitals;Boston:Boston Bruins,Bruins;Los Angeles:Los Angeles Kings,Kings,LA Kings,LA;St Louis:St Louis Blues,Blues;Detroit:Detroit Red Wings,Red Wings;Toronto:Toronto Maple Leafs,Maple Leafs,Leafs;Montreal:Montreal Canadiens,Canadiens".split(";").forEach(r=>{const[k,v]=r.split(":");v.split(",").forEach(n=>LAG[N(n)]=N(k))});
 const K=s=>{const x=N(s);return LAG[x]||LAG[Object.keys(LAG).find(k=>nara(x,k))]||x};
 // vilka delar av ett svar som godkänns: förnamn bara för lag och arenor, aldrig allmänna ord
-const ORD=(f,n)=>{const d=n.split(" "),lag=/NHL-lag|Original Six|arena|klubb/.test(f[0]);return(lag?[d[d.length-1],d[0]]:[d[d.length-1]]).filter(w=>!["arena","garden","new","st","los","bay","ik"].includes(N(w)))};
+const ORD=(f,n)=>{const d=n.split(" "),lag=/NHL-lag|Original Six|arena|klubb/.test(f[0]);return(lag?[d[d.length-1],d[0]]:[d[d.length-1]]).filter(w=>!["arena","garden","new","st","los","san","bay","ik"].includes(N(w)))};
 function nara(a,b){if(a==b)return 1;if(a.length<5||Math.abs(a.length-b.length)>1)return 0;let i=0;while(a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i+1)==b.slice(i)||a.slice(i)==b.slice(i+1)}
 function hitta(f,s){const x=K(s);for(const hel of[1,0])for(let t=1;t<4;t++)for(const n of f[t].split(",")){const d=n.split(" ");const k=hel?[n]:ORD(f,n);if(k.some(v=>nara(x,N(v))))return[t,n]}}
 let q,i,p,tid,kvar,logg,daglig;
